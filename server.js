@@ -4,10 +4,19 @@ const ngrok = require("@ngrok/ngrok");
 const express = require("express");
 const jwksClient = require("jwks-rsa");
 
+
+// checking if jwksUri exists in .env
+if (!process.env.SPOT_JWKS_URI) {
+  console.error("Missing SPOT_JWKS_URI in .env");
+  process.exit(1);
+}
+
 // Paste the JWKS URI from Spot here (your org ID goes in place of {org id}).
 // replace this URL if using trigger from a new Spot org
+// https://jwks.spot.ai/webhooks/425/keys.json is jwks for "Spot Demo - Sales" org, "DEMO: Possible Vehicle Break-in Agent"
+
 const client = jwksClient({
-  jwksUri: "https://jwks.spot.ai/webhooks/{org id}/keys.json",
+  jwksUri: process.env.SPOT_JWKS_URI,
   // timeout: 30000, // Defaults to 30s
 });
 
